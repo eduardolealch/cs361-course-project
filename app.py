@@ -1,7 +1,11 @@
 from flask import Flask, render_template, request, redirect
 import sqlite3
+import requests
 
 app = Flask(__name__)
+
+EXCERPT_SERVICE_URL = "http://127.0.0.1:5003/excerpt"
+EXCERPT_LENGTH = 120
 
 
 def init_db():
@@ -22,10 +26,31 @@ def home():
     connection = sqlite3.connect('journal.db')
     connection.row_factory = sqlite3.Row
 
-    entries = connection.execute(
+    rows = connection.execute(
         "SELECT * FROM entries ORDER BY id DESC"
     ).fetchall()
     connection.close()
+
+    entries = []
+
+    for row in rows:
+        entry = dict(row)
+
+        response = requests.post(
+            EXCERPT_SERVICE_URL,
+            json={
+                "text": entry["content"],
+                "max_length": EXCERPT_LENGTH
+            }
+        )
+
+        if response.status_code == 200:
+            data = response.json()
+            entry["excerpt"] = data["excerpt"]
+        else:
+            entry["excerpt"] = entry["content"]
+
+        entries.append(entry)
 
     return render_template("index.html", entries=entries)
 
