@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta charset="UTF-8">
+    <title>Timeline</title>
+</head>
+<body>
+
+    <h1>Journal Timeline</h1>
+
+    <p>
+    The timeline groups dated journal entries by month and year so you can review them in chronological sections.
+    </p>
+
+    <div class="nav-links">
+        <a class="button" href="/">Back to Journal Entries</a>
+        <a class="button" href="/search">Search Journal</a>
+    </div>
+
+    <br><br>
+
+    {% if timeline_groups %}
+        {% for group_name, entries in timeline_groups.items() %}
+
+            <h2>{{ group_name }}</h2>
+
+            {% for entry in entries %}
+
+                <div class="entry">
+                    <h3>{{ entry["title"] }}</h3>
+
+                    {% if entry["entry_date"] %}
+                        <p class="entry-date">{{ entry["entry_date"] }}</p>
+                    {% endif %}
+
+                    <p>{{ entry["content"] }}</p>
+
+                    <div class="entry-actions">
+                        <a href="/entry/{{ entry['id'] }}">View Entry</a>
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% endfor %}
+    {% else %}
+        <p>No dated journal entries found.</p>
+    {% endif %}
+
+</body>
+</html>

@@ -13,7 +13,12 @@
     </p>
 
     <h2>Your Journal Entries</h2>
-    <a class="button" href="/create">Create New Entry</a>
+
+    <div class="nav-links">
+        <a class="button" href="/create">Create New Entry</a>
+        <a class="button" href="/timeline">View Timeline</a>
+        <a class="button" href="/search">Search Journal</a>
+    </div>
 
 
 
@@ -25,8 +30,26 @@
             {{ entry.title }}
         </a>
     </h3>
+
+    {% if entry["entry_date"] %}
+        <p class="entry-date">{{ entry["entry_date"] }}</p>
+    {% endif %}
+
     <p>{{ entry["excerpt"] }}</p>
-    <a href="/entry/{{ entry['id'] }}">View Entry</a>
+        <div class="entry-actions">
+            <a href="/entry/{{ entry['id'] }}">View Entry</a>
+
+
+            {% if entry["is_favorite"] %}
+                <form action="/unfavorite/{{ entry['id'] }}" method="POST">
+                    <button type="submit">Unfavorite</button>
+                </form>
+            {% else %}
+                <form action="/favorite/{{ entry['id'] }}" method="POST">
+                    <button type="submit">Favorite</button>
+                </form>
+            {% endif %}
+        </div>
 
     </div>
 

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta charset="UTF-8">
+    <title>Search Journal</title>
+</head>
+<body>
+
+    <h1>Search Journal Entries</h1>
+
+    <form method="POST">
+        <label for="search_term">Search</label><br>
+        <input
+            type="text"
+            id="search_term"
+            name="search_term"
+            value="{{ search_term }}"
+            required
+        >
+
+        <button type="submit">Search</button>
+    </form>
+
+    <br>
+
+    <div class="nav-link">
+        <a class="button" href="/">Back to Journal Entries</a>
+        <a class="button" href="/timeline">View Timeline</a>
+    </div>
+
+
+
+
+    {% if search_term %}
+        <h2>Results for "{{ search_term }}"</h2>
+
+        {% if matches %}
+            {% for entry in matches %}
+                <div class="entry">
+                    <h3>{{ entry["title"] }}</h3>
+
+                    {% if entry["entry_date"] %}
+                        <p class="entry-date">{{ entry["entry_date"] }}</p>
+                    {% endif %}
+
+                    <p>{{ entry["content"] }}</p>
+
+                    <div class="entry-actions">
+                        <a href="/entry/{{ entry['id'] }}">View Entry</a>
+                    </div>
+
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No matching journal entries found.</p>
+        {% endif %}
+    {% endif %}
+
+</body>
+</html>
