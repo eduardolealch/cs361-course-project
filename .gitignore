@@ -1,3 +1,4 @@
 .idea/
 database.db
 view_db.py
+journal.db
